@@ -1,3 +1,11 @@
+require('dotenv').config();
+
+for (const name of ['MONGODB_URI', 'RAPIDAPI_KEY']) {
+    if (!process.env[name]) {
+        throw new Error(`Missing required environment variable: ${name}`);
+    }
+}
+
 const express = require('express');
 const cors = require('cors');
 const app = express(); 
@@ -8,7 +16,7 @@ const Schema = mongoose.Schema;
 app.use(cors());
 app.use(express.json());
 
-mongoose.connect("mongodb+srv://nithinmoorthy11:Hello123@nithin-database.uedih.mongodb.net/myFirstDatabase?retryWrites=true&w=majority", {useNewUrlParser: true}) // connect to our database
+mongoose.connect(process.env.MONGODB_URI, {useNewUrlParser: true}) // connect to our database
 
 mongoose.connection.once('open', function() {
     console.log("CONNECTED TO DB");
@@ -29,7 +37,7 @@ app.get("/", async function(req,res) {
         params: {q: 'taylor swift', pageNumber: '1', pageSize: '10', autoCorrect: 'true'},
         headers: {
             'x-rapidapi-host': 'contextualwebsearch-websearch-v1.p.rapidapi.com',
-            'x-rapidapi-key': '9c416f5e25msh852fbd97ef4d6e5p1974d9jsnd427cb8a4b24'
+            'x-rapidapi-key': process.env.RAPIDAPI_KEY
         }
         };
 
